@@ -8,15 +8,21 @@
 // its own name. A set is not an object and an object is not a set, as typeName already tells them apart.
 
 import { defineBuiltin } from '../core/registry.js';
-import { typeName } from '../core/value.js';
+import {
+  isArray,
+  isBoolean,
+  isNumber,
+  isObject,
+  isSet,
+  isString,
+  typeName,
+} from '../core/value.js';
 
-const is = (name) => ({ fn: ([v]) => typeName(v) === name });
-
-defineBuiltin('is_array', is('array'));
-defineBuiltin('is_boolean', is('boolean'));
-defineBuiltin('is_null', is('null'));
-defineBuiltin('is_number', is('number'));
-defineBuiltin('is_object', is('object'));
-defineBuiltin('is_set', is('set'));
-defineBuiltin('is_string', is('string'));
+defineBuiltin('is_array', { fn: ([v]) => isArray(v) });
+defineBuiltin('is_boolean', { fn: ([v]) => isBoolean(v) });
+defineBuiltin('is_null', { fn: ([v]) => v === null });
+defineBuiltin('is_number', { fn: ([v]) => isNumber(v) });
+defineBuiltin('is_object', { fn: ([v]) => isObject(v) });
+defineBuiltin('is_set', { fn: ([v]) => isSet(v) });
+defineBuiltin('is_string', { fn: ([v]) => isString(v) });
 defineBuiltin('type_name', { fn: ([v]) => typeName(v) });
